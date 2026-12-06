@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doty Victoriya — Glassy Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Ambient Floating Orbs for Glass Background Effect -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- Glass Navbar -->
+    <header class="header-nav">
+        <div class="nav-container glass-card">
+            <div class="logo">Doty Victoriya<span class="dot">.</span></div>
+            <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#projects">All Projects</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#contact" class="anchor-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <!-- Hero Section -->
+        <section class="hero-header glass-card" id="about">
+            <div class="location-badge">📍 Copenhagen, Denmark</div>
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>I am Doty — A Passionate<br><span class="gradient-text">UX/UI Designer</span> With 10+ Years Experience</h1>
+                </div>
+                <div class="hero-sub">
+                    <p>Welcome to my professional portfolio. I craft intuitive digital interfaces, mobile experiences, and modern web applications. Open for freelance work globally!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Glass Hero Image Container -->
+        <section class="image-banner glass-card">
+            <img src="woman.jpg" alt="Doty Victoriya" class="woman-image">
+        </section>
+
+        <!-- Stats Section -->
+        <section class="counting-num glass-card">
+            <div class="num-box">
+                <span class="number">1000+</span>
+                <span class="projects">Projects Completed</span>
+            </div>
+            <div class="num-box">
+                <span class="number">10+</span>
+                <span class="projects">Years Experience</span>
+            </div>
+            <div class="num-box">
+                <span class="number">12</span>
+                <span class="projects">Design Awards</span>
+            </div>
+            <div class="num-box">
+                <span class="number">69</span>
+                <span class="projects">Happy Clients</span>
+            </div>
+        </section>
+
+        <!-- Client Review -->
+        <section class="hero-sec glass-card">
+            <span class="section-tag">// Client Review</span>
+            <div class="client-said">
+                <h2 class="hero-text-quote">"We loved every moment working with Doty. She has an exceptional eye for detail and delivered world-class design work for us every time."</h2>
+                <div class="client-image"></div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-wrapper">
+            <span class="section-tag">// My Services</span>
+            <div class="main-section">
+                <div class="logo-block glass-card">
+                    <div class="icon-wrapper">
+                        <img src="ux.png" alt="UX Design" class="service-icon">
+                    </div>
+                    <h2 class="logo-title">UX Design</h2>
+                </div>
+                <div class="logo-block glass-card">
+                    <div class="icon-wrapper">
+                        <img src="ux.png" alt="UI Design" class="service-icon">
+                    </div>
+                    <h2 class="logo-title">UI Design</h2>
+                </div>
+                <div class="logo-block glass-card">
+                    <div class="icon-wrapper">
+                        <img src="ux.png" alt="Brand Design" class="service-icon">
+                    </div>
+                    <h2 class="logo-title">Brand Design</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Section -->
+        <section class="work-section" id="projects">
+            <span class="section-tag">// Selected Work</span>
+            <div class="grid">
+                <div class="work-card glass-card btn-img">
+                    <div class="inner-image">
+                        <button class="btn-1">See Details</button>
+                    </div>
+                </div>
+                <div class="work-card glass-card">
+                    <img src="mock.png" alt="Project 1" class="grid-image">
+                </div>
+                <div class="work-card glass-card">
+                    <img src="mock3.ppng.jpg" alt="Project 2" class="grid-image">
+                </div>
+                <div class="work-card glass-card">
+                    <img src="mock1.png" alt="Project 3" class="grid-image">
+                </div>
+            </div>
+            <div class="footer-btn">
+                <button class="btn-2">See More Projects</button>
+            </div>
+        </section>
+
+        <!-- Contact & Footer Form -->
+        <footer class="footer glass-card" id="contact">
+            <div class="under-footer">
+                <span class="section-tag">// Let's Connect</span>
+                <h4>Wanna Work Together?</h4>
+                <form onsubmit="return false;">
+                    <input type="text" placeholder="Your Name" class="glass-input">
+                    <input type="email" placeholder="Your Email" class="glass-input">
+                    <input type="text" placeholder="Service Needed" class="glass-input">
+                    <textarea placeholder="Write a Message" class="glass-input glass-textarea"></textarea>
+                    <button class="last-btn">Send Message</button>
+                </form>
+            </div>
+            <div class="under-footer2">
+                <h3>Doty Victoriya</h3>
+                <a href="mailto:Freelancer@gmail.com" class="mail">Freelancer@gmail.com</a>
+                <div class="numbers">(+123) 000 111 222</div>
+                <div class="social">Follow me on Social Media!</div>
+                <div class="made">Designed with Premium Glassmorphism UI</div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById('navMenu');
+            var btn = document.getElementById('menuBtn');
+            menu.classList.toggle('active');
+            btn.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

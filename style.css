@@ -1,0 +1,521 @@
+:root {
+    /* Subtle Soft Tinted Background (Prevents White Eye-Strain) */
+    --bg-main: #eef2f7;
+    
+    /* True Glassmorphism Properties */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --glass-shadow: 0 16px 40px rgba(31, 38, 135, 0.08);
+    --glass-glow: 0 0 15px rgba(255, 255, 255, 0.5);
+    
+    /* Colors & Typography */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* --- Floating Colorful Ambient Orbs for Glass Reflection --- */
+.ambient-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.6;
+    animation: float 12s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 450px;
+    height: 450px;
+    top: -50px;
+    left: -50px;
+    background: #c7d2fe;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    top: 40%;
+    right: -100px;
+    background: #fbcfe8;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    bottom: -50px;
+    left: 10%;
+    background: #bae6fd;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 40px) scale(1.08); }
+}
+
+/* --- Core Glass Card Architecture --- */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 28px;
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 45px rgba(31, 38, 135, 0.12), var(--glass-glow);
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+}
+
+/* --- Navigation Header --- */
+.header-nav {
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    max-width: 1200px;
+    margin: 20px auto 40px;
+    padding: 0 24px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 36px;
+    border-radius: 60px;
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.logo .dot {
+    color: var(--accent-blue);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--accent-blue);
+}
+
+.anchor-link {
+    background: var(--gradient-accent);
+    color: white !important;
+    padding: 10px 26px;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+.anchor-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(59, 130, 246, 0.4);
+}
+
+/* --- Hero Section --- */
+.hero-header {
+    padding: 56px;
+    margin-bottom: 30px;
+}
+
+.location-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--glass-border);
+    color: var(--accent-blue);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-sub p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* Banner Image */
+.image-banner {
+    padding: 14px;
+    margin-bottom: 30px;
+}
+
+.woman-image {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+}
+
+/* Counting Statistics */
+.counting-num {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 36px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.number {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: block;
+}
+
+.projects {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* Client Reviews */
+.hero-sec {
+    padding: 48px;
+    margin-bottom: 50px;
+}
+
+.section-tag {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.client-said {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text-quote {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.client-image {
+    background-image: url('client.png');
+    background-size: cover;
+    background-position: center;
+    min-width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Services */
+.services-wrapper {
+    margin-bottom: 50px;
+}
+
+.main-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 15px;
+}
+
+.logo-block {
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.logo-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Work Section Grid */
+.work-section {
+    margin-bottom: 60px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.work-card {
+    padding: 14px;
+    height: 320px;
+    overflow: hidden;
+}
+
+.grid-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.btn-img {
+    background-image: url('mock4.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Glassy Dynamic Buttons */
+.btn-1, .btn-2, .last-btn {
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-1 {
+    padding: 14px 32px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    color: var(--text-primary);
+}
+
+.btn-1:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.footer-btn {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-2 {
+    padding: 14px 36px;
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+.btn-2:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* Footer Section */
+.footer {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    padding: 56px;
+}
+
+.under-footer h4 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.glass-input {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    margin-top: 14px;
+    outline: none;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.glass-textarea {
+    height: 110px;
+    resize: none;
+}
+
+.last-btn {
+    padding: 16px;
+    background: var(--gradient-accent);
+    color: white;
+    width: 100%;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+.last-btn:hover {
+    box-shadow: 0 12px 25px rgba(59, 130, 246, 0.45);
+    transform: translateY(-2px);
+}
+
+.under-footer2 h3 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.mail {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 700;
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.numbers {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.social {
+    margin-top: 40px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.made {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 20px;
+}
+
+/* Mobile Responsive */
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: var(--transition);
+}
+
+@media (max-width: 850px) {
+    .menu-btn { display: flex; }
+
+    .nav-menu {
+        position: absolute;
+        top: 80px;
+        right: 0;
+        left: 0;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(25px);
+        flex-direction: column;
+        padding: 24px;
+        border-radius: 24px;
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        display: none;
+    }
+
+    .nav-menu.active { display: flex; }
+
+    .hero-grid, .footer, .client-said {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .main-section, .grid, .counting-num {
+        grid-template-columns: 1fr;
+    }
+
+    .woman-image { height: 320px; }
+}
